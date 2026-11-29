@@ -9,7 +9,7 @@ Maxwell the Cat for SPT 4.1.6.
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=flat&logo=dotnet)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat)
 
-[Features](#features) · [Install](#install) · [The Quest](#the-quest) · [Music](#music) · [Configuration](#configuration) · [Build](#build-from-source)
+[Features](#features) · [Install](#install) · [The Quest](#the-quest) · [Configuration](#configuration) · [Build](#build-from-source)
 
 
 </div>
