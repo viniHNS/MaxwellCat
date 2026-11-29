@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <RootNamespace>MaxwellCat</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>viniHNS</Authors>
+    <Company>viniHNS</Company>
+    <Product>MaxwellCat</Product>
+    <Description>A Therapist quest that rewards you with Maxwell the cat for your hideout shooting range.</Description>
+    <Copyright>Copyright © viniHNS</Copyright>
+    <RepositoryUrl></RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- Override with -p:SptGameDir=... -->
+    <SptGameDir Condition="'$(SptGameDir)' == ''">D:\Jogos\SPT4.1</SptGameDir>
+    <SptModsDir>$(SptGameDir)\SPT_Runtime\user\mods</SptModsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SPTushonka.Common" Version="4.1.6" />
+    <PackageReference Include="SPTushonka.DI" Version="4.1.6" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="4.1.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Client\MaxwellCat.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="dist\package.json" />
+    <Content Remove="db\**" />
+    <None Include="db\**" />
+    <ModData Include="db\**\*" />
+    <ClientAsset Include="..\Client\Assets\**\*" />
+  </ItemGroup>
+
+  <Target Name="DeployToSpt" AfterTargets="Build" Condition="Exists('$(SptModsDir)')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(SptModsDir)\$(AssemblyName)" />
+    <Copy SourceFiles="@(ModData)" DestinationFiles="@(ModData->'$(SptModsDir)\$(AssemblyName)\db\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+  <!-- MaxwellCat.zip: SPT_Runtime/user/mods/MaxwellCat (server) + BepInEx/plugins/MaxwellCat (client and its assets). -->
+  <Target Name="PackageModForDistribution" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <ModName>$(AssemblyName)</ModName>
+      <TempPackageDir>$(ProjectDir)obj\Package</TempPackageDir>
+      <ModPackageDir>$(TempPackageDir)\SPT_Runtime\user\mods\$(ModName)</ModPackageDir>
+      <PluginPackageDir>$(TempPackageDir)\BepInEx\plugins\$(ModName)</PluginPackageDir>
+    </PropertyGroup>
+    <RemoveDir Directories="$(TempPackageDir)" />
+    <MakeDir Directories="$(ModPackageDir);$(PluginPackageDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModPackageDir)" />
+    <Copy SourceFiles="@(ModData)" DestinationFiles="@(ModData->'$(ModPackageDir)\db\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="$(ProjectDir)..\Client\bin\$(Configuration)\netstandard2.1\$(AssemblyName).dll" DestinationFolder="$(PluginPackageDir)" />
+    <Copy SourceFiles="@(ClientAsset)" DestinationFiles="@(ClientAsset->'$(PluginPackageDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <ZipDirectory SourceDirectory="$(TempPackageDir)" DestinationFile="$(ProjectDir)..\$(ModName).zip" Overwrite="true" />
+    <RemoveDir Directories="$(TempPackageDir)" />
+    <Message Text="Packaged $(ProjectDir)..\$(ModName).zip" Importance="high" />
+  </Target>
+</Project>

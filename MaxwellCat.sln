@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaxwellCat.Server", "Server\MaxwellCat.csproj", "{045383F4-FE90-4773-A5F5-87937F51F882}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MaxwellCat.Client", "Client\MaxwellCat.csproj", "{7A07991D-CDE5-418E-92F7-7CC6278FD8F3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{045383F4-FE90-4773-A5F5-87937F51F882}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{045383F4-FE90-4773-A5F5-87937F51F882}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{045383F4-FE90-4773-A5F5-87937F51F882}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{045383F4-FE90-4773-A5F5-87937F51F882}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7A07991D-CDE5-418E-92F7-7CC6278FD8F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A07991D-CDE5-418E-92F7-7CC6278FD8F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A07991D-CDE5-418E-92F7-7CC6278FD8F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A07991D-CDE5-418E-92F7-7CC6278FD8F3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

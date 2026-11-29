@@ -1,0 +1,427 @@
+{
+  "newQuest": {
+    "QuestName": "Nine Lives (Maxwell the Cat)",
+    "_id": "6b0b424294828b7208100000",
+    "acceptPlayerMessage": "6b0b424294828b7208100000 acceptPlayerMessage",
+    "acceptanceAndFinishingSource": "eft",
+    "arenaLocations": [],
+    "canShowNotificationsInGame": true,
+    "changeQuestMessageText": "6b0b424294828b7208100000 changeQuestMessageText",
+    "completePlayerMessage": "6b0b424294828b7208100000 completePlayerMessage",
+    "conditions": {
+      "AvailableForFinish": [
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b424236784d9658100002",
+          "index": 0,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "59e3658a86f7741776641ac4"
+          ],
+          "value": 2,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b42424f27dc3ebc100003",
+          "index": 1,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "575146b724597720a27126d5"
+          ],
+          "value": 5,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b4242efec4057a7100004",
+          "index": 2,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "5bc9c29cd4351e003562b8a3"
+          ],
+          "value": 4,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b4242c9319cfa77100005",
+          "index": 3,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "57347d5f245977448b40fa81"
+          ],
+          "value": 4,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b42421d776fd87d100006",
+          "index": 4,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "5673de654bdc2d180f8b456d"
+          ],
+          "value": 4,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b4242b382e9083f100007",
+          "index": 5,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "5c0530ee86f774697952d952"
+          ],
+          "value": 1,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b4242edc2930852100008",
+          "index": 6,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "5af0534a86f7743b6f354284"
+          ],
+          "value": 1,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b4242cce9155984100009",
+          "index": 7,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "619cc01e0a7c3a1a2731940c"
+          ],
+          "value": 2,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b42422d2e90f12e10000a",
+          "index": 8,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "5d1b3a5d86f774252167ba22"
+          ],
+          "value": 3,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b4242de3995918e10000b",
+          "index": 9,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "59e3606886f77417674759a5"
+          ],
+          "value": 3,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b4242992650f2ab10000c",
+          "index": 10,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "5d1b3f2d86f774253763b735"
+          ],
+          "value": 5,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b4242c3112997dd10000d",
+          "index": 11,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "5e2af47786f7746d404f3aaa"
+          ],
+          "value": 4,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b4242a4d8f556df10000e",
+          "index": 12,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "5e2af4a786f7746d3f3c3400"
+          ],
+          "value": 2,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b424236f12e096810000f",
+          "index": 13,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "62a08f4c4f842e1bd12d9d62"
+          ],
+          "value": 1,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b424248b4640841100010",
+          "index": 14,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": true,
+          "parentId": "",
+          "target": [
+            "5734758f24597738025ee253"
+          ],
+          "value": 2,
+          "visibilityConditions": []
+        },
+        {
+          "conditionType": "HandoverItem",
+          "dogtagLevel": 0,
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b42429d971b174d100011",
+          "index": 15,
+          "isEncoded": false,
+          "maxDurability": 100,
+          "minDurability": 0,
+          "onlyFoundInRaid": false,
+          "parentId": "",
+          "target": [
+            "5449016a4bdc2d6f028b456f"
+          ],
+          "value": 500000,
+          "visibilityConditions": []
+        }
+      ],
+      "AvailableForStart": [
+        {
+          "compareMethod": ">=",
+          "conditionType": "Level",
+          "dynamicLocale": false,
+          "globalQuestCounterId": "",
+          "id": "6b0b42428add3d59e2100001",
+          "index": 0,
+          "parentId": "",
+          "value": 20,
+          "visibilityConditions": []
+        }
+      ],
+      "Fail": []
+    },
+    "declinePlayerMessage": "6b0b424294828b7208100000 declinePlayerMessage",
+    "description": "6b0b424294828b7208100000 description",
+    "failMessageText": "6b0b424294828b7208100000 failMessageText",
+    "gameModes": [],
+    "image": "/files/quest/icon/6b0b424294828b7208100000.jpg",
+    "instantComplete": false,
+    "isKey": false,
+    "location": "any",
+    "name": "6b0b424294828b7208100000 name",
+    "note": "6b0b424294828b7208100000 note",
+    "progressSource": "eft",
+    "rankingModes": [],
+    "restartable": false,
+    "rewards": {
+      "Fail": [],
+      "Started": [],
+      "Success": [
+        {
+          "availableInGameEditions": [],
+          "gameMode": [
+            "regular",
+            "pve"
+          ],
+          "id": "6b0b4242b18bb2bf44100012",
+          "isHidden": false,
+          "type": "Experience",
+          "unknown": false,
+          "value": 38000
+        },
+        {
+          "availableInGameEditions": [],
+          "gameMode": [
+            "regular",
+            "pve"
+          ],
+          "id": "6b0b42420516788dc0100013",
+          "isHidden": false,
+          "target": "54cb57776803fa99248b456e",
+          "type": "TraderStanding",
+          "unknown": false,
+          "value": 0.08
+        }
+      ]
+    },
+    "secretQuest": false,
+    "side": "Pmc",
+    "startedMessageText": "6b0b424294828b7208100000 startedMessageText",
+    "status": 0,
+    "successMessageText": "6b0b424294828b7208100000 successMessageText",
+    "traderId": "54cb57776803fa99248b456e",
+    "type": "PickUp"
+  },
+  "locales": {
+    "en": {
+      "6b0b424294828b7208100000 name": "Nine Lives",
+      "6b0b424294828b7208100000 description": "Come in, and close the door behind you, quietly. Do you see him? One of my orderlies found him behind the clinic three days ago, half starved, sitting on a crate as if he owned the place. Black and white, very calm, and he sways from side to side whenever there is music. The staff already call him Maxwell.\n\nI can't keep an animal here: the inspections, the patients, the noise he makes at night. But I am not going to put him back on the street either. So here is my proposal. Bring me what I need to examine him properly, treat him, feed him for the first weeks and make him a decent bed. Fish and milk, he refuses anything else. A LEDX and an ophthalmoscope for the examination, instruments, medicine, saline, syringes. Fabric for the bedding, something for him to play with, and gold for a collar tag, he has earned a proper one. The cat figurines are for the clinic, call it my consultation fee. And the veterinary bill is not small.\n\nDo all that and he is yours. I'm told your hideout has a shooting range. Strangely enough, the noise is the one thing that doesn't bother him.",
+      "6b0b424294828b7208100000 startedMessageText": "Everything found in raid, please. I won't treat him with supplies of unknown origin.",
+      "6b0b424294828b7208100000 successMessageText": "He is healthy, vaccinated and, I must say, rather pleased with himself. I had him taken to your hideout, you will find him on the bench at your shooting range. Talk to him now and then. And if he starts swaying, let him finish.",
+      "6b0b424294828b7208100000 failMessageText": "",
+      "6b0b424294828b7208100000 note": "",
+      "6b0b424294828b7208100000 acceptPlayerMessage": "",
+      "6b0b424294828b7208100000 declinePlayerMessage": "",
+      "6b0b424294828b7208100000 completePlayerMessage": "",
+      "6b0b424294828b7208100000 changeQuestMessageText": "",
+      "6b0b424236784d9658100002": "Hand over the found in raid item: Cat figurine",
+      "6b0b42424f27dc3ebc100003": "Hand over the found in raid item: Pack of milk",
+      "6b0b4242efec4057a7100004": "Hand over the found in raid item: Can of sprats",
+      "6b0b4242c9319cfa77100005": "Hand over the found in raid item: Can of humpback salmon",
+      "6b0b42421d776fd87d100006": "Hand over the found in raid item: Can of pacific saury",
+      "6b0b4242b382e9083f100007": "Hand over the found in raid item: LEDX Skin Transilluminator",
+      "6b0b4242edc2930852100008": "Hand over the found in raid item: Ophthalmoscope",
+      "6b0b4242cce9155984100009": "Hand over the found in raid item: Medical tools",
+      "6b0b42422d2e90f12e10000a": "Hand over the found in raid item: Pile of meds",
+      "6b0b4242de3995918e10000b": "Hand over the found in raid item: Bottle of saline solution",
+      "6b0b4242992650f2ab10000c": "Hand over the found in raid item: Disposable syringe",
+      "6b0b4242c3112997dd10000d": "Hand over the found in raid item: Fleece fabric",
+      "6b0b4242a4d8f556df10000e": "Hand over the found in raid item: Ripstop fabric",
+      "6b0b424236f12e096810000f": "Hand over the found in raid item: BEAR Buddy plush toy",
+      "6b0b424248b4640841100010": "Hand over the found in raid item: Golden neck chain",
+      "6b0b42429d971b174d100011": "Hand over: Roubles"
+    },
+    "po": {
+      "6b0b424294828b7208100000 name": "Sete Vidas",
+      "6b0b424294828b7208100000 description": "Entre, e feche a porta devagar. Está vendo? Um dos meus enfermeiros o encontrou atrás da clínica há três dias, quase morto de fome, sentado num caixote como se fosse o dono do lugar. Preto e branco, muito calmo, e balança de um lado para o outro sempre que toca música. A equipe já o chama de Maxwell.\n\nNão posso manter um animal aqui: as inspeções, os pacientes, o barulho que ele faz à noite. Mas também não vou devolvê-lo para a rua. Então a minha proposta é esta. Traga o que eu preciso para examiná-lo direito, tratá-lo, alimentá-lo nas primeiras semanas e fazer uma cama decente. Peixe e leite, ele recusa qualquer outra coisa. Um LEDX e um oftalmoscópio para o exame, instrumentos, remédios, soro, seringas. Tecido para a cama, algo para ele brincar e ouro para a plaquinha da coleira, ele merece uma de verdade. As estatuetas de gato ficam para a clínica, considere o preço da consulta. E a conta do veterinário não é pequena.\n\nFaça tudo isso e ele é seu. Me disseram que o seu esconderijo tem um estande de tiro. Por estranho que pareça, barulho é a única coisa que não o incomoda.",
+      "6b0b424294828b7208100000 startedMessageText": "Tudo encontrado em incursão, por favor. Não vou tratá-lo com material de origem desconhecida.",
+      "6b0b424294828b7208100000 successMessageText": "Ele está saudável, vacinado e, devo dizer, bem satisfeito consigo mesmo. Mandei levá-lo para o seu esconderijo, você vai encontrá-lo na bancada do estande de tiro. Converse com ele de vez em quando. E, se ele começar a balançar, deixe terminar.",
+      "6b0b424294828b7208100000 failMessageText": "",
+      "6b0b424294828b7208100000 note": "",
+      "6b0b424294828b7208100000 acceptPlayerMessage": "",
+      "6b0b424294828b7208100000 declinePlayerMessage": "",
+      "6b0b424294828b7208100000 completePlayerMessage": "",
+      "6b0b424294828b7208100000 changeQuestMessageText": "",
+      "6b0b424236784d9658100002": "Entregue o item encontrado em incursão: Estatueta de gato",
+      "6b0b42424f27dc3ebc100003": "Entregue o item encontrado em incursão: Caixa de leite",
+      "6b0b4242efec4057a7100004": "Entregue o item encontrado em incursão: Lata de espadilhas",
+      "6b0b4242c9319cfa77100005": "Entregue o item encontrado em incursão: Salmão jubarte",
+      "6b0b42421d776fd87d100006": "Entregue o item encontrado em incursão: Lata de Agulhão do Pacífico",
+      "6b0b4242b382e9083f100007": "Entregue o item encontrado em incursão: Transiluminador de pele LEDX",
+      "6b0b4242edc2930852100008": "Entregue o item encontrado em incursão: Oftalmoscópio",
+      "6b0b4242cce9155984100009": "Entregue o item encontrado em incursão: Ferramentas médicas",
+      "6b0b42422d2e90f12e10000a": "Entregue o item encontrado em incursão: Pilha de remédios",
+      "6b0b4242de3995918e10000b": "Entregue o item encontrado em incursão: Soro fisiológico",
+      "6b0b4242992650f2ab10000c": "Entregue o item encontrado em incursão: Seringa descartável",
+      "6b0b4242c3112997dd10000d": "Entregue o item encontrado em incursão: Tecido de lã",
+      "6b0b4242a4d8f556df10000e": "Entregue o item encontrado em incursão: Tecido ripstop",
+      "6b0b424236f12e096810000f": "Entregue o item encontrado em incursão: Pelúcia BEAR Buddy",
+      "6b0b424248b4640841100010": "Entregue o item encontrado em incursão: Colar de ouro",
+      "6b0b42429d971b174d100011": "Entregue: Rublos"
+    }
+  }
+}
