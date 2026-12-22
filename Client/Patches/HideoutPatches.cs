@@ -1,11 +1,10 @@
 using System;
-using System.Collections.Generic;
 using System.Reflection;
 using EFT;
 using EFT.Hideout;
 using EFT.UI;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace viniHNS.MaxwellCat.Patches
 {
@@ -43,23 +42,19 @@ namespace viniHNS.MaxwellCat.Patches
         [PatchPrefix]
         private static bool Prefix(ref AvailableInteractionState __result, HideoutPlayerOwner owner, IInteractive interactive)
         {
-            var cat = interactive as MaxwellCat;
+            var cat = interactive?.TryCast<MaxwellCat>();
             if (cat == null)
             {
                 return true;
             }
 
-            __result = new AvailableInteractionState
+            var actions = new Il2CppSystem.Collections.Generic.List<InteractionAction>();
+            actions.Add(new InteractionAction
             {
-                Actions = new List<InteractionAction>
-                {
-                    new InteractionAction
-                    {
-                        Name = cat.IsDancing ? "Stop Maxwell" : "Pet Maxwell",
-                        Action = cat.Toggle
-                    }
-                }
-            };
+                Name = cat.IsDancing ? "Stop Maxwell" : "Pet Maxwell",
+                Action = new Action(cat.Toggle)
+            });
+            __result = new AvailableInteractionState { Actions = actions };
             return false;
         }
     }
@@ -70,7 +65,7 @@ namespace viniHNS.MaxwellCat.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(AccessTools.Inner(typeof(TarkovApplication), "HideoutController"), "HideHideout");
+            return AccessTools.Method(typeof(TarkovApplication.HideoutController), nameof(TarkovApplication.HideoutController.HideHideout));
         }
 
         [PatchPostfix]

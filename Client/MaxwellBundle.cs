@@ -1,13 +1,14 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Reflection;
+using SPTushonka.Reflection.Il2Cpp;
 using UnityEngine;
 
 namespace viniHNS.MaxwellCat
 {
     // maxwellcat.bundle holds the Maxwell prefab: mesh, materials, collider and his song.
-    // It is loaded once and kept for the whole session, since every hideout load instantiates it.
+    // It is loaded the first time he shows up and kept for the whole session, since every hideout
+    // load instantiates it.
     internal static class MaxwellBundle
     {
         public const string FileName = "maxwellcat.bundle";
@@ -21,52 +22,62 @@ namespace viniHNS.MaxwellCat
             "p0/Cutout/Bumped Diffuse"
         };
 
-        private static AssetBundle _bundle;
+        private static bool _failed;
 
         public static GameObject Prefab { get; private set; }
 
-        public static bool Failed { get; private set; }
-
-        public static IEnumerator Load()
+        // Called with the hideout already loaded, so its shaders are in memory. False if the bundle is unusable.
+        public static bool Load()
         {
-            string path = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), FileName);
-            if (!File.Exists(path))
+            if (Prefab != null)
             {
-                Fail($"{FileName} not found next to the plugin ({path})");
-                yield break;
+                return true;
             }
 
-            // Looked up before the bundle is loaded, so the names can only resolve to the game's shaders.
-            var native = new Dictionary<string, Shader>();
-            foreach (string name in GameShaders)
+            if (_failed)
             {
-                Shader shader = Shader.Find(name);
-                if (shader != null)
+                return false;
+            }
+
+            string path = Path.Combine(Path.GetDirectoryName(typeof(MaxwellBundle).Assembly.Location), FileName);
+            if (!File.Exists(path))
+            {
+                return Fail($"{FileName} not found next to the plugin ({path})");
+            }
+
+            // Looked up before the bundle is loaded, so only the game's shaders can match. The game has two
+            // different "p0/Bumped Specular": the materials are made for the one with _SpecVals and _DefVals.
+            var native = new Dictionary<string, Shader>();
+            foreach (Shader shader in Resources.FindObjectsOfTypeAll<Shader>())
+            {
+                if (Array.IndexOf(GameShaders, shader.name) >= 0 && shader.FindPropertyIndex("_SpecVals") >= 0)
                 {
-                    native[name] = shader;
+                    native[shader.name] = shader;
                 }
             }
 
-            AssetBundleCreateRequest bundleRequest = AssetBundle.LoadFromFileAsync(path);
-            yield return bundleRequest;
-            _bundle = bundleRequest.assetBundle;
-            if (_bundle == null)
+            foreach (string name in GameShaders)
             {
-                Fail($"could not open {path}");
-                yield break;
+                if (!native.ContainsKey(name))
+                {
+                    Plugin.LogSource.LogWarning($"Shader {name} not found in the game, using the bundle's copy");
+                }
             }
 
-            AssetBundleRequest prefabRequest = _bundle.LoadAssetAsync<GameObject>(PrefabName);
-            yield return prefabRequest;
-            Prefab = prefabRequest.asset as GameObject;
-            if (Prefab == null)
+            AssetBundle bundle = AssetBundle.LoadFromFile(path);
+            if (bundle == null)
             {
-                Fail($"{FileName} has no {PrefabName} prefab");
-                Unload();
-                yield break;
+                return Fail($"could not open {path}");
             }
 
-            foreach (Renderer renderer in Prefab.GetComponentsInChildren<Renderer>(true))
+            GameObject prefab = bundle.LoadAsset<GameObject>(PrefabName);
+            if (prefab == null)
+            {
+                bundle.Unload(true);
+                return Fail($"{FileName} has no {PrefabName} prefab");
+            }
+
+            foreach (Renderer renderer in prefab.GetComponentsInChildren<Renderer>(true))
             {
                 foreach (Material material in renderer.sharedMaterials)
                 {
@@ -76,22 +87,16 @@ namespace viniHNS.MaxwellCat
                     }
                 }
             }
+
+            Prefab = prefab;
+            return true;
         }
 
-        public static void Unload()
+        private static bool Fail(string message)
         {
-            Prefab = null;
-            if (_bundle != null)
-            {
-                _bundle.Unload(true);
-                _bundle = null;
-            }
-        }
-
-        private static void Fail(string message)
-        {
-            Failed = true;
+            _failed = true;
             Plugin.LogSource.LogError($"Maxwell is disabled: {message}");
+            return false;
         }
     }
 }

@@ -27,6 +27,10 @@ namespace viniHNS.MaxwellCat
         private float _musicStartedAt;
         private bool _atRest = true;
 
+        public MaxwellCat(IntPtr pointer) : base(pointer)
+        {
+        }
+
         public static MaxwellCat Create(Transform parent)
         {
             GameObject root = Instantiate(MaxwellBundle.Prefab, parent, false);

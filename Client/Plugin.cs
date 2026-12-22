@@ -1,13 +1,15 @@
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 using UnityEngine;
 using viniHNS.MaxwellCat.Patches;
 
 namespace viniHNS.MaxwellCat
 {
-    [BepInPlugin("viniHNS.MaxwellCat", "MaxwellCat", "1.0.0")]
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin("viniHNS.MaxwellCat", "MaxwellCat", "1.1.0")]
+    [BepInDependency("com.sptushonka.core")]
+    public class Plugin : BasePlugin
     {
         // Same id as Server/db/maxwell_quest.json.
         public const string QuestId = "6b0b424294828b7208100000";
@@ -33,21 +35,14 @@ namespace viniHNS.MaxwellCat
         public static ConfigEntry<Vector3> OverridePositionValue;
         public static ConfigEntry<float> OverrideYaw;
 
-        private void Awake()
+        public override void Load()
         {
-            LogSource = Logger;
+            LogSource = Log;
             BindConfig();
 
             new HideoutAwakePatch().Enable();
             new HideoutActionsPatch().Enable();
             new HideHideoutPatch().Enable();
-
-            StartCoroutine(MaxwellBundle.Load());
-        }
-
-        private void OnDestroy()
-        {
-            MaxwellBundle.Unload();
         }
 
         private void BindConfig()

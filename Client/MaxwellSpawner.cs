@@ -3,6 +3,7 @@ using Comfort.Common;
 using EFT;
 using EFT.Hideout;
 using EFT.Quests;
+using Il2CppInterop.Runtime.Attributes;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -21,6 +22,10 @@ namespace viniHNS.MaxwellCat
         private bool _questDone;
 
         private static MaxwellSpawner _instance;
+
+        public MaxwellSpawner(IntPtr pointer) : base(pointer)
+        {
+        }
 
         public static void Attach(HideoutController controller)
         {
@@ -66,13 +71,6 @@ namespace viniHNS.MaxwellCat
 
         private void Refresh()
         {
-            if (MaxwellBundle.Prefab == null)
-            {
-                // Still loading, or the bundle is missing (already logged).
-                _failed = MaxwellBundle.Failed;
-                return;
-            }
-
             if (!TryGetSpot(out Vector3 position, out float yaw))
             {
                 if (_cat != null)
@@ -81,6 +79,13 @@ namespace viniHNS.MaxwellCat
                     _cat = null;
                 }
 
+                return;
+            }
+
+            if (!MaxwellBundle.Load())
+            {
+                // Already logged.
+                _failed = true;
                 return;
             }
 
@@ -105,6 +110,7 @@ namespace viniHNS.MaxwellCat
             }
         }
 
+        [HideFromIl2Cpp]
         private bool TryGetSpot(out Vector3 position, out float yaw)
         {
             position = default;
@@ -146,7 +152,7 @@ namespace viniHNS.MaxwellCat
                 return false;
             }
 
-            foreach (QuestDataClass quest in profile.QuestsData)
+            foreach (QuestStatusData quest in profile.QuestsData)
             {
                 if (quest.Id == Plugin.QuestId && quest.Status == EQuestStatus.Success)
                 {

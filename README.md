@@ -2,10 +2,10 @@
 
 # Maxwell the Cat
 
-Maxwell the Cat for SPT 4.1.6.
+Maxwell the Cat for SPT 5.0.0.
 
-![Version](https://img.shields.io/badge/version-1.0.0-orange?style=flat)
-![SPT](https://img.shields.io/badge/SPT-4.1.6-blue?style=flat)
+![Version](https://img.shields.io/badge/version-1.1.0-orange?style=flat)
+![SPT](https://img.shields.io/badge/SPT-5.0.0-blue?style=flat)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=flat&logo=dotnet)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat)
 
@@ -122,7 +122,7 @@ All settings are in the `F12` menu.
 
 ## Build from Source
 
-**Requirements:** .NET 10 SDK and an SPT 4.1.6 install (the client project references the game's DLLs).
+**Requirements:** .NET 10 SDK and an SPT 5.0.0 install to test on. The client packages come from the SP-Tushonka feed set in `nuget.config`.
 
 ```sh
 dotnet build MaxwellCat.sln -c Release
@@ -130,20 +130,21 @@ dotnet build MaxwellCat.sln -c Release
 
 The server project builds the client first and creates `MaxwellCat.zip` in the solution folder.
 
-> Both projects point at `D:\Jogos\SPT4.1` and copy their build output into that install for testing. Pass `-p:SptGameDir=<your SPT folder>` to use another one. Close the SPT server and the game before building, or the copy fails because the DLLs are in use.
+> Both projects point at `D:\Jogos\SPT5` and copy their build output into that install for testing. Pass `-p:SptGameDir=<your SPT folder>` to use another one. Close the SPT server and the game before building, or the copy fails because the DLLs are in use.
 
 ### Project Structure
 
 ```
 MaxwellCat/
 ├── MaxwellCat.sln
+├── nuget.config                    package feeds
 ├── Server/                         .NET 10 server mod
 │   ├── Mod.cs                      mod metadata
 │   ├── MaxwellQuestLoader.cs       registers the quest, its texts and its image
 │   └── db/
 │       ├── maxwell_quest.json      quest definition and locales (en, po)
 │       └── maxwell_quest.jpg       quest image
-└── Client/                         BepInEx plugin (netstandard2.1)
+└── Client/                         BepInEx plugin (.NET 10, IL2CPP)
     ├── Plugin.cs                   F12 settings
     ├── MaxwellSpawner.cs           shows Maxwell when the quest is done
     ├── MaxwellPlacement.cs         his spot for each shooting range level
@@ -151,7 +152,7 @@ MaxwellCat/
     ├── MaxwellBundle.cs            loads the bundle and switches its materials to the game's shaders
     ├── Patches/
     │   └── HideoutPatches.cs       hideout load, interaction menu, hideout exit
-    └── Assets/maxwellcat.bundle    Maxwell prefab: mesh, materials, collider and song (Unity 2022.3.43f1)
+    └── Assets/maxwellcat.bundle    Maxwell prefab: mesh, materials, collider and song (Unity 6000.5.7f1)
 ```
 
 ---
